@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #faf8f5;
+    --bg-surface: #f2ede6;
+    --bg-card: #ffffff;
+    --text-primary: #171717;
+    --text-secondary: #52504c;
+    --border-hairline: rgba(23, 23, 23, 0.08);
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-math: 'Cambria Math', 'STIX Two Math', Georgia, 'Times New Roman', serif;
+  }
+
+  .dark {
+    --bg-canvas: #101216;
+    --bg-surface: #181b22;
+    --bg-card: #161920;
+    --text-primary: #f3f4f6;
+    --text-secondary: #a1a7b3;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-math {
+    font-family: var(--font-math);
+  }
+}
+
+/* Fluid bottom-up chapter card stagger animation */
+@keyframes cardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.card-slide-up {
+  animation: cardSlideUp 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes gentleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fade-in-up {
+  animation: gentleFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-slide-up,
+  .fade-in-up {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Zero-buffer View Transition API styling for wavy theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Study reader font size preferences */
+.reader-size-sm {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.reader-size-md {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.reader-size-lg {
+  font-size: 1.125rem;
+  line-height: 1.78;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 23, 23, 0.14);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Clean print fallback */
+@media print {
+  aside,
+  .mobile-bottom-dock,
+  .dot-ring-cursor,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
+
+/* Custom Dot & Ring Cursor: hide native cursor on desktop fine-pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  html.dot-ring-active,
+  html.dot-ring-active * {
+    cursor: none !important;
+  }
+
+  html.dot-ring-active input[type='text'],
+  html.dot-ring-active input[type='search'],
+  html.dot-ring-active input[type='number'],
+  html.dot-ring-active textarea,
+  html.dot-ring-active [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .dot-ring-cursor {
+    display: none !important;
+  }
+}

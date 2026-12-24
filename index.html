@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operations Management Study Guide</title>
+    <meta
+      name="description"
+      content="Interactive Operations Management study guide covering Process Selection & Facility Layout, Capacity Planning, Project Management, and JIT, Lean Operations & Inventory Management."
+    />
+    <meta property="og:title" content="Operations Management Study Guide" />
+    <meta
+      property="og:description"
+      content="Interactive Operations Management study guide with verbatim notes, Formula Hub, interactive frameworks, exam tables, flashcards, quizzes, and print-ready HTML export."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('om-study-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAF8F5] text-[#171717] dark:bg-[#101216] dark:text-[#F3F4F6] antialiased selection:bg-[#DDD4FC] selection:text-[#171717] dark:selection:bg-[#4C3F78] dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
