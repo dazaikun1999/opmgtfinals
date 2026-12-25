@@ -23,6 +23,7 @@ import { PracticeHub } from './components/PracticeHub';
 import { BookmarksView, SettingsView } from './components/BookmarksSettings';
 import { PrintExportModal } from './components/PrintExportModal';
 import { DotRingCursor } from './components/DotRingCursor';
+import { ScrollQuickArrows } from './components/ScrollQuickArrows';
 import { runWavyThemeTransition } from './components/WavyThemeTransition';
 import {
   DEFAULT_SETTINGS,
@@ -453,6 +454,9 @@ export default function App() {
         currentChapterId={selectedChapterId}
         onClose={() => setPrintOpen(false)}
       />
+
+      {/* Floating Cell-Division Scroll Arrows */}
+      <ScrollQuickArrows />
     </div>
   );
 }
