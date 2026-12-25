@@ -212,7 +212,7 @@ export function DotRingCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="dot-ring-cursor pointer-events-none fixed left-0 top-0 z-[9998] h-[20px] w-[20px] rounded-full opacity-0 will-change-transform border-[1.75px] border-[#141413] dark:border-[#F3EFE9]"
+        className="dot-ring-cursor pointer-events-none fixed left-0 top-0 z-[9998] h-[25px] w-[25px] rounded-full opacity-0 will-change-transform border-[1.75px] border-[#141413] dark:border-[#F3EFE9]"
       />
       {/* Inner Solid Dot — 1:1 Instant Pointer Tracker */}
       <div
